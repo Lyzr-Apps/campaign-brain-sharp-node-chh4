@@ -91,7 +91,7 @@ const SAMPLE_CONTENT: ContentResponse = {
   objective: 'Engagement',
   post_text: 'Lamu\'s waters hold the key to our prosperity. Hon. Wakili Thomas Maguathi\'s Blue Economy initiative will create 5,000 new jobs for our fishermen, establish modern fish processing facilities, and open direct export channels to international markets. Our ancestors built Lamu\'s legacy through maritime trade -- it\'s time we reclaim that heritage with modern tools and sustainable practices. Together, we chart a course toward economic independence.',
   recommended_time: 'Tuesday 7:00 AM EAT - Peak morning engagement window for WhatsApp status views',
-  strategic_reasoning: 'The Blue Economy narrative resonates strongly with Lamu\'s coastal identity. Leading with job creation numbers provides concrete, shareable talking points. The historical reference to maritime trade heritage connects economic policy to cultural pride, making the message more emotionally resonant and harder to attack.',
+  strategic_reasoning: 'Oh look, the Blue Economy narrative resonates with a *coastal community*. Shocking, truly. But here\'s the thing -- leading with "5,000 jobs" isn\'t just good messaging, it\'s practically the only number anyone will remember from this entire campaign. The historical maritime trade callback is the cherry on top: you\'re essentially telling voters "your ancestors were brilliant traders and you deserve to be too." Try attacking *that* without sounding like you hate Lamu\'s heritage. Exactly. You can\'t.',
   hashtags: '#LamuRising #BlueEconomy #Maguathi2027 #LamuCounty #FishingCommunity',
   call_to_action: 'Share this with 3 fishermen in your community and ask: What would 5,000 new jobs mean for Lamu? Forward to your family WhatsApp groups.',
 }
@@ -101,18 +101,18 @@ const SAMPLE_CRISIS: CrisisResponse = {
   threat_level: 'High',
   response_strategy: 'Correct',
   drafted_response: 'We appreciate the community\'s vigilance in questioning claims about our candidate. The allegation that Hon. Maguathi has no development record in Lamu is factually incorrect. As documented in the County Assembly Hansard (2017-2022), Hon. Maguathi sponsored 12 bills including the Lamu Fisher-folk Protection Act and the Youth Enterprise Fund Amendment. These are matters of public record, verifiable by any citizen. We welcome fact-based discourse and invite all parties to reference official records rather than unverified social media claims.',
-  strategic_reasoning: 'Misinformation attacks require swift, evidence-based correction. By referencing specific, verifiable documents (County Assembly Hansard), we elevate the discourse beyond social media rhetoric. The measured tone avoids appearing defensive while firmly establishing factual superiority. Inviting fact-checking positions our campaign as transparent and confident.',
+  strategic_reasoning: 'Ah yes, the classic "he\'s done nothing" attack -- the political equivalent of closing your eyes and insisting the sun doesn\'t exist. The beauty of this response is weaponized transparency: we\'re not just denying the claim, we\'re giving people the exact Hansard reference so they can verify it themselves. Nothing says "your attack is pathetic" quite like calmly reciting a bibliography. The "we welcome fact-based discourse" line is chef\'s kiss -- it\'s the political equivalent of holding the door open for someone who just tried to slam it in your face.',
   key_talking_points: '1. 12 bills sponsored in County Assembly (2017-2022)\n2. Lamu Fisher-folk Protection Act -- direct community impact\n3. Youth Enterprise Fund Amendment -- youth empowerment focus\n4. All records publicly verifiable in County Assembly Hansard\n5. Campaign welcomes fact-based engagement and scrutiny',
-  do_not_say: 'Do NOT attack the source personally or question their motives. Do NOT use phrases like "fake news" or "lies" -- instead use "factually incorrect" or "unverified claims." Do NOT threaten legal action as it appears heavy-handed. Do NOT engage with emotional language or insults in any follow-up exchanges.',
+  do_not_say: 'Unless you want to gift-wrap ammunition for the opposition: Do NOT attack the source personally (tempting, I know). Do NOT say "fake news" or "lies" -- "factually incorrect" hits harder and doesn\'t make you sound like you\'re arguing on Twitter at 2 AM. Absolutely do NOT threaten legal action -- nothing screams "I\'m rattled" louder than a candidate hiding behind lawyers. And for the love of all things strategic, do NOT match their emotional tone. You\'re a senator, not a WhatsApp group admin.',
   recommended_platform: 'Facebook - for maximum reach and shareability of the factual correction, with WhatsApp forward for community-level distribution',
 }
 
 const SAMPLE_STRATEGY: StrategyResponse = {
-  performance_summary: '## Overall Campaign Health: Strong\n\nThe campaign has shown **67% engagement growth** over the past 2 weeks across all platforms. WhatsApp forwards are outperforming Facebook shares by 3:1, indicating strong grassroots resonance. Total reach expanded to approximately **45,000 unique contacts** with a 23% interaction rate.',
+  performance_summary: '## Overall Campaign Health: Strong (No Thanks to the Governance Pillar)\n\nSurprise, surprise -- the campaign is doing well when it actually posts content people care about. **67% engagement growth** in 2 weeks across all platforms. WhatsApp forwards are crushing Facebook shares 3:1, which tells you everything you need to know about where Lamu voters actually live digitally. Total reach hit **45,000 unique contacts** with a 23% interaction rate. Not bad for a campaign that was posting governance content into the void for two weeks straight.',
   platform_analysis: '### WhatsApp\n- **Status views**: 12,400 average per post\n- **Forward rate**: 34% (excellent)\n- **Best performing content**: Voice notes and infographics\n\n### Facebook\n- **Page reach**: 28,600 weekly\n- **Engagement rate**: 8.2% (above political average of 3-5%)\n- **Best performing content**: Video testimonials and community event photos',
-  pillar_effectiveness: '1. **Blue Economy** -- Highest engagement (42% of all interactions). Strong emotional resonance.\n2. **Education & Youth** -- Second strongest (28%). Youth demographic highly responsive.\n3. **Healthcare** -- Growing interest (15%). COVID recovery messaging gaining traction.\n4. **Infrastructure** -- Moderate (10%). Needs more visual/tangible content.\n5. **Cultural Heritage** -- Steady (8%). Tourism angle underutilized.\n6. **Governance** -- Lowest (5%). Consider reframing as accountability stories.',
+  pillar_effectiveness: '1. **Blue Economy** -- 42% of all interactions. Genuinely shocking that a coastal community cares about fishing and maritime trade. Who could have predicted this.\n2. **Education & Youth** -- 28%. The youth are engaged, probably because they\'re the only demographic that actually reads campaign content instead of just forwarding it blindly.\n3. **Healthcare** -- 15% and growing. People care about not dying. Revolutionary insight.\n4. **Infrastructure** -- 10%. "We\'ll build roads" has been every politician\'s promise since roads were invented. Need actual visuals of current progress or this stays dead.\n5. **Cultural Heritage** -- 8%. Lamu is literally a UNESCO World Heritage Site and we\'re getting 8%. That\'s an embarrassment, not a strategy.\n6. **Governance** -- 5%. At this point, posting governance content is performance art. Nobody is reading it. Reframe as accountability stories or stop wasting bandwidth.',
   top_insights: '- Morning posts (6-8 AM) outperform evening posts by 2.5x on WhatsApp\n- Community-sourced testimonials generate 4x more forwards than campaign-produced content\n- Swahili-language content receives 60% higher engagement than English-only posts\n- Photo carousels with data overlays are the most saved content type on Facebook',
-  risks_identified: '**High Priority:**\n- Opposition increasing spend on Facebook ads targeting youth demographic\n- Misinformation campaign about Blue Economy initiative detected on 3 community WhatsApp groups\n\n**Medium Priority:**\n- Content fatigue observed on governance messaging pillar\n- Competitor launched similar fishery initiative messaging',
+  risks_identified: '**High Priority (a.k.a. Things That Should Be Keeping You Up at Night):**\n- Opposition is throwing money at Facebook ads targeting youth. Because apparently their strategy is "if you can\'t out-message them, outspend them." Classic.\n- Misinformation about the Blue Economy initiative has infiltrated 3 community WhatsApp groups. The lies are traveling at the speed of forward buttons.\n\n**Medium Priority (a.k.a. Problems Pretending to Be Minor):**\n- Content fatigue on governance pillar. People aren\'t tired of governance content -- they never started caring about it in the first place. There\'s a difference.\n- A competitor is now copying our fishery messaging. Imitation is flattery, but also annoying. Time to stay two steps ahead.',
   strategic_recommendations: '1. **Double down on Blue Economy content** -- it is the campaign\'s strongest differentiator\n2. **Launch a "Voices of Lamu" series** -- community testimonial videos in Swahili\n3. **Increase Swahili-first content** from 40% to 70% of all posts\n4. **Develop counter-narrative toolkit** for grassroots volunteers to address misinformation\n5. **Create shareable infographic series** on development record achievements',
   priority_actions: '- [ ] Produce 5 Swahili video testimonials this week\n- [ ] Brief volunteer network on misinformation response protocol\n- [ ] Schedule Blue Economy content series for next 2 weeks\n- [ ] Design 3 data-driven infographics on development track record\n- [ ] Set up Facebook ad monitoring dashboard for opposition spend tracking',
   content_mix_suggestion: '**Recommended Weekly Content Mix:**\n- 40% Blue Economy & Economic Empowerment\n- 25% Education & Youth stories\n- 15% Healthcare & Social Welfare\n- 10% Community testimonials (cross-pillar)\n- 10% Governance accountability updates\n\n**Format Distribution:**\n- 35% Short video / voice notes\n- 25% Infographics with data\n- 20% Photo + text posts\n- 15% Community-sourced content\n- 5% Long-form analysis',
@@ -248,7 +248,7 @@ function Sidebar({
               <HiOutlineFlag className="w-4 h-4 text-primary-foreground" />
             </div>
             <div className="min-w-0">
-              <h1 className="font-serif font-bold text-sm text-foreground leading-tight truncate">L27-DCA</h1>
+              <h1 className="font-serif font-bold text-sm text-foreground leading-tight truncate">LAMUSTRAT-27</h1>
               <p className="text-[10px] text-muted-foreground leading-tight truncate">Campaign Engine</p>
             </div>
           </div>
@@ -356,13 +356,13 @@ function DashboardScreen({
           <HiOutlineFlag className="w-8 h-8 text-primary" />
         </div>
         <h1 className="text-3xl font-bold font-serif tracking-wide text-foreground">
-          L27-DCA Campaign Strategy Engine
+          LAMUSTRAT-27 Campaign Strategy Engine
         </h1>
         <p className="text-muted-foreground font-sans text-base max-w-xl mx-auto">
           Hon. Wakili Thomas Maguathi -- Lamu County Senate
         </p>
         <p className="text-muted-foreground/70 font-sans text-sm max-w-lg mx-auto">
-          AI-powered campaign intelligence for content creation, crisis response, and strategic analysis.
+          AI-powered campaign intelligence with sharp wit -- content creation, crisis response, and strategic analysis served with a side of sarcasm.
         </p>
       </div>
 
@@ -548,7 +548,7 @@ function ContentStudioScreen({
           Content Studio
         </h1>
         <p className="text-muted-foreground font-sans text-sm mt-1">
-          Generate platform-optimized campaign content aligned with strategic pillars.
+          Generate platform-optimized campaign content with strategic precision and a sharp tongue behind the scenes.
         </p>
       </div>
 
@@ -658,7 +658,7 @@ function ContentStudioScreen({
               <CardContent className="p-12 flex flex-col items-center justify-center gap-3">
                 <FiLoader className="w-8 h-8 animate-spin text-primary" />
                 <p className="text-sm text-muted-foreground font-sans">Generating campaign content...</p>
-                <p className="text-xs text-muted-foreground/60 font-sans">Agent: Campaign Content Generator</p>
+                <p className="text-xs text-muted-foreground/60 font-sans">Agent: LAMUSTRAT-27 Content Generator</p>
               </CardContent>
             </Card>
           )}
@@ -913,7 +913,7 @@ function RapidResponseScreen({
           Rapid Response
         </h1>
         <p className="text-muted-foreground font-sans text-sm mt-1">
-          Analyze threats and generate strategic crisis responses in real-time.
+          Analyze threats with withering clarity and draft responses that are dignified in public, devastating in strategy.
         </p>
       </div>
 
@@ -980,7 +980,7 @@ function RapidResponseScreen({
               <CardContent className="p-12 flex flex-col items-center justify-center gap-3">
                 <FiLoader className="w-8 h-8 animate-spin text-orange-600" />
                 <p className="text-sm text-muted-foreground font-sans">Analyzing threat and drafting response...</p>
-                <p className="text-xs text-muted-foreground/60 font-sans">Agent: Crisis Response Strategist</p>
+                <p className="text-xs text-muted-foreground/60 font-sans">Agent: LAMUSTRAT-27 Crisis Strategist</p>
               </CardContent>
             </Card>
           )}
@@ -1206,7 +1206,7 @@ function StrategyScreen({
           Strategy & Analytics
         </h1>
         <p className="text-muted-foreground font-sans text-sm mt-1">
-          Deep performance analysis with AI-powered strategic recommendations.
+          Data-driven strategy served with brutally honest commentary and zero sugarcoating.
         </p>
       </div>
 
@@ -1273,7 +1273,7 @@ function StrategyScreen({
               <CardContent className="p-12 flex flex-col items-center justify-center gap-3">
                 <FiLoader className="w-8 h-8 animate-spin text-accent" />
                 <p className="text-sm text-muted-foreground font-sans">Analyzing campaign performance...</p>
-                <p className="text-xs text-muted-foreground/60 font-sans">Agent: Campaign Strategy Advisor</p>
+                <p className="text-xs text-muted-foreground/60 font-sans">Agent: LAMUSTRAT-27 Strategy Advisor</p>
               </CardContent>
             </Card>
           )}
@@ -1327,9 +1327,9 @@ function StrategyScreen({
 
 function AgentStatusPanel({ activeAgentId }: { activeAgentId: string | null }) {
   const agents = [
-    { id: AGENT_CONTENT_ID, name: 'Campaign Content Generator', purpose: 'Content creation + WhatsApp delivery' },
-    { id: AGENT_CRISIS_ID, name: 'Crisis Response Strategist', purpose: 'Rapid threat analysis & response drafting' },
-    { id: AGENT_STRATEGY_ID, name: 'Campaign Strategy Advisor', purpose: 'Performance analytics & strategic guidance' },
+    { id: AGENT_CONTENT_ID, name: 'LAMUSTRAT-27 Content Generator', purpose: 'Sarcastic content creation + WhatsApp delivery' },
+    { id: AGENT_CRISIS_ID, name: 'LAMUSTRAT-27 Crisis Strategist', purpose: 'Witty threat analysis & response drafting' },
+    { id: AGENT_STRATEGY_ID, name: 'LAMUSTRAT-27 Strategy Advisor', purpose: 'Ironic analytics & strategic guidance' },
   ]
 
   return (

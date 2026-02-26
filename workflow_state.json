@@ -1,10 +1,10 @@
 {
-  "project": "L27-DCA - AI Campaign Strategy Engine",
+  "project": "LAMUSTRAT-27 - AI Campaign Strategy Engine",
   "architecture": "multiple_independent_agents",
   "agents": [
     {
       "agent_id": "69a03d91cda89b242450414f",
-      "name": "Campaign Content Generator",
+      "name": "LAMUSTRAT-27 Content Generator",
       "node_id": "agent_content",
       "type": "text",
       "model": "gpt-4.1",
@@ -17,7 +17,7 @@
     },
     {
       "agent_id": "69a03d92cda89b2424504151",
-      "name": "Crisis Response Strategist",
+      "name": "LAMUSTRAT-27 Crisis Response Strategist",
       "node_id": "agent_crisis",
       "type": "text",
       "model": "gpt-4.1",
@@ -28,7 +28,7 @@
     },
     {
       "agent_id": "69a03d927549c200e00d2ee6",
-      "name": "Campaign Strategy Advisor",
+      "name": "LAMUSTRAT-27 Strategy Advisor",
       "node_id": "agent_strategy",
       "type": "text",
       "model": "gpt-4.1",
