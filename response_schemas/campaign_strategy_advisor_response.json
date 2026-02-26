@@ -1,0 +1,30 @@
+{
+  "agent_name": "Campaign Strategy Advisor",
+  "agent_id": "69a03d927549c200e00d2ee6",
+  "description": "Expert political campaign analytics advisor and strategy refinement specialist for Hon. Wakili Thomas Maguathi's Lamu County senatorial campaign",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "performance_summary": "string",
+    "platform_analysis": "string",
+    "pillar_effectiveness": "string",
+    "top_insights": "string",
+    "risks_identified": "string",
+    "strategic_recommendations": "string",
+    "priority_actions": "string",
+    "content_mix_suggestion": "string",
+    "timing_recommendations": "string"
+  },
+  "example_response": {
+    "performance_summary": "sample string",
+    "platform_analysis": "sample string",
+    "pillar_effectiveness": "sample string",
+    "top_insights": "sample string",
+    "risks_identified": "sample string",
+    "strategic_recommendations": "sample string",
+    "priority_actions": "sample string",
+    "content_mix_suggestion": "sample string",
+    "timing_recommendations": "sample string"
+  }
+}

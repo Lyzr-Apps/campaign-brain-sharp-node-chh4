@@ -1,0 +1,30 @@
+{
+  "agent_name": "Campaign Content Generator",
+  "agent_id": "69a03d91cda89b242450414f",
+  "description": "Expert political campaign content strategist specializing in multi-platform political messaging for Hon. Wakili Thomas Maguathi's Lamu County senatorial campaign",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "platform": "string",
+    "pillar": "string",
+    "tone_level": "string",
+    "objective": "string",
+    "post_text": "string",
+    "recommended_time": "string",
+    "strategic_reasoning": "string",
+    "hashtags": "string",
+    "call_to_action": "string"
+  },
+  "example_response": {
+    "platform": "sample string",
+    "pillar": "sample string",
+    "tone_level": "sample string",
+    "objective": "sample string",
+    "post_text": "sample string",
+    "recommended_time": "sample string",
+    "strategic_reasoning": "sample string",
+    "hashtags": "sample string",
+    "call_to_action": "sample string"
+  }
+}

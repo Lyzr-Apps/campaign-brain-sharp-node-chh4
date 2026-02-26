@@ -1,0 +1,28 @@
+{
+  "agent_name": "Crisis Response Strategist",
+  "agent_id": "69a03d92cda89b2424504151",
+  "description": "Expert political crisis communications advisor and rapid response strategist for Hon. Wakili Thomas Maguathi's Lamu County senatorial campaign",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "attack_type": "string",
+    "threat_level": "string",
+    "response_strategy": "string",
+    "drafted_response": "string",
+    "strategic_reasoning": "string",
+    "key_talking_points": "string",
+    "do_not_say": "string",
+    "recommended_platform": "string"
+  },
+  "example_response": {
+    "attack_type": "sample string",
+    "threat_level": "sample string",
+    "response_strategy": "sample string",
+    "drafted_response": "sample string",
+    "strategic_reasoning": "sample string",
+    "key_talking_points": "sample string",
+    "do_not_say": "sample string",
+    "recommended_platform": "sample string"
+  }
+}
