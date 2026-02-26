@@ -15,7 +15,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Switch } from '@/components/ui/switch'
-import { FiHome, FiEdit3, FiShield, FiBarChart2, FiMenu, FiX, FiClock, FiCheck, FiAlertTriangle, FiLoader, FiChevronRight, FiTarget, FiActivity, FiRefreshCw } from 'react-icons/fi'
+import { FiHome, FiEdit3, FiShield, FiBarChart2, FiMenu, FiX, FiClock, FiCheck, FiAlertTriangle, FiLoader, FiChevronRight, FiTarget, FiActivity, FiRefreshCw, FiSend } from 'react-icons/fi'
 import { BsWhatsapp, BsFacebook, BsGlobe, BsLightbulb, BsExclamationTriangle, BsShieldCheck, BsChatLeftText, BsMegaphone, BsBarChartLine } from 'react-icons/bs'
 import { HiOutlineDocumentText, HiOutlineSparkles, HiOutlineFlag } from 'react-icons/hi'
 
@@ -24,6 +24,7 @@ import { HiOutlineDocumentText, HiOutlineSparkles, HiOutlineFlag } from 'react-i
 const AGENT_CONTENT_ID = '69a03d91cda89b242450414f'
 const AGENT_CRISIS_ID = '69a03d92cda89b2424504151'
 const AGENT_STRATEGY_ID = '69a03d927549c200e00d2ee6'
+const DEFAULT_WHATSAPP_NUMBER = '+254792617783'
 
 const PILLARS = [
   { value: 'economic', label: 'A) Economic Empowerment & Blue Economy' },
@@ -55,6 +56,7 @@ interface ContentResponse {
   strategic_reasoning?: string
   hashtags?: string
   call_to_action?: string
+  whatsapp_status?: string
 }
 
 interface CrisisResponse {
@@ -327,7 +329,7 @@ function DashboardScreen({
       screen: 'content',
       icon: <FiEdit3 className="w-6 h-6" />,
       title: 'Content Studio',
-      desc: 'Generate platform-optimized campaign content aligned with strategic pillars. Create WhatsApp and Facebook posts with precise tone calibration.',
+      desc: 'Generate platform-optimized campaign content and send directly via WhatsApp. Create posts with precise tone calibration across strategic pillars.',
       color: 'from-primary/20 to-primary/5',
     },
     {
@@ -453,6 +455,54 @@ function ContentStudioScreen({
   const [error, setError] = useState('')
   const [result, setResult] = useState<ContentResponse | null>(null)
   const [approved, setApproved] = useState(false)
+  const [whatsappNumber, setWhatsappNumber] = useState(DEFAULT_WHATSAPP_NUMBER)
+  const [sending, setSending] = useState(false)
+  const [sendStatus, setSendStatus] = useState<'idle' | 'sent' | 'failed'>('idle')
+  const [sendMessage, setSendMessage] = useState('')
+
+  const handleSendWhatsApp = useCallback(async () => {
+    const contentToSend = result?.post_text || (sampleOn ? SAMPLE_CONTENT.post_text : '')
+    if (!contentToSend) {
+      setSendStatus('failed')
+      setSendMessage('No content to send.')
+      return
+    }
+    if (!whatsappNumber.trim()) {
+      setSendStatus('failed')
+      setSendMessage('Please enter a WhatsApp number.')
+      return
+    }
+    setSending(true)
+    setSendStatus('idle')
+    setSendMessage('')
+    setActiveAgentId(AGENT_CONTENT_ID)
+
+    const message = `Send the following message via WhatsApp to the number ${whatsappNumber}:\n\n${contentToSend}`
+
+    try {
+      const res = await callAIAgent(message, AGENT_CONTENT_ID)
+      if (res.success) {
+        const parsed = parseAgentResult(res.response?.result)
+        const status = (parsed?.whatsapp_status as string) || ''
+        if (status.toLowerCase().includes('fail')) {
+          setSendStatus('failed')
+          setSendMessage(status)
+        } else {
+          setSendStatus('sent')
+          setSendMessage(status || 'Message sent successfully via WhatsApp.')
+        }
+      } else {
+        setSendStatus('failed')
+        setSendMessage(res.error ?? 'Failed to send via WhatsApp. Please try again.')
+      }
+    } catch {
+      setSendStatus('failed')
+      setSendMessage('Network error while sending WhatsApp message.')
+    } finally {
+      setSending(false)
+      setActiveAgentId(null)
+    }
+  }, [result, sampleOn, whatsappNumber, setActiveAgentId])
 
   const handleGenerate = useCallback(async () => {
     if (!pillar || !objective) {
@@ -709,32 +759,81 @@ function ContentStudioScreen({
                   </Accordion>
                 )}
               </CardContent>
-              <CardFooter className="flex gap-3 pt-2">
-                <Button
-                  variant={approved ? 'default' : 'outline'}
-                  className="flex-1 font-sans"
-                  onClick={() => setApproved(!approved)}
-                >
-                  {approved ? (
-                    <>
-                      <FiCheck className="w-4 h-4 mr-2" /> Approved
-                    </>
-                  ) : (
-                    <>
-                      <FiCheck className="w-4 h-4 mr-2" /> Approve
-                    </>
-                  )}
-                </Button>
-                <Button
-                  variant="outline"
-                  className="flex-1 font-sans"
-                  onClick={() => {
-                    setResult(null)
-                    setApproved(false)
-                  }}
-                >
-                  <FiRefreshCw className="w-4 h-4 mr-2" /> Regenerate
-                </Button>
+              <CardFooter className="flex flex-col gap-3 pt-2">
+                <div className="flex gap-3 w-full">
+                  <Button
+                    variant={approved ? 'default' : 'outline'}
+                    className="flex-1 font-sans"
+                    onClick={() => setApproved(!approved)}
+                  >
+                    {approved ? (
+                      <>
+                        <FiCheck className="w-4 h-4 mr-2" /> Approved
+                      </>
+                    ) : (
+                      <>
+                        <FiCheck className="w-4 h-4 mr-2" /> Approve
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="flex-1 font-sans"
+                    onClick={() => {
+                      setResult(null)
+                      setApproved(false)
+                      setSendStatus('idle')
+                      setSendMessage('')
+                    }}
+                  >
+                    <FiRefreshCw className="w-4 h-4 mr-2" /> Regenerate
+                  </Button>
+                </div>
+
+                {/* WhatsApp Send Section - shown after approval */}
+                {approved && (
+                  <div className="w-full space-y-3 pt-2 border-t border-border/30">
+                    <div className="flex items-center gap-2">
+                      <BsWhatsapp className="w-4 h-4 text-green-600 flex-shrink-0" />
+                      <p className="text-sm font-medium font-sans">Send via WhatsApp</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        value={whatsappNumber}
+                        onChange={(e) => setWhatsappNumber(e.target.value)}
+                        placeholder="+254..."
+                        className="font-sans text-sm flex-1"
+                      />
+                      <Button
+                        onClick={handleSendWhatsApp}
+                        disabled={sending}
+                        className="font-sans bg-green-600 hover:bg-green-700 text-white flex-shrink-0"
+                      >
+                        {sending ? (
+                          <>
+                            <FiLoader className="w-4 h-4 mr-2 animate-spin" /> Sending...
+                          </>
+                        ) : (
+                          <>
+                            <FiSend className="w-4 h-4 mr-2" /> Send
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                    {sendStatus === 'sent' && (
+                      <div className="flex items-start gap-2 rounded-lg bg-green-50 border border-green-200 p-3">
+                        <FiCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-green-700 font-sans">{sendMessage}</p>
+                      </div>
+                    )}
+                    {sendStatus === 'failed' && (
+                      <div className="flex items-start gap-2 rounded-lg bg-destructive/5 border border-destructive/20 p-3">
+                        <FiAlertTriangle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-destructive font-sans">{sendMessage}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </CardFooter>
             </Card>
           )}
@@ -1228,7 +1327,7 @@ function StrategyScreen({
 
 function AgentStatusPanel({ activeAgentId }: { activeAgentId: string | null }) {
   const agents = [
-    { id: AGENT_CONTENT_ID, name: 'Campaign Content Generator', purpose: 'Multi-platform political content creation' },
+    { id: AGENT_CONTENT_ID, name: 'Campaign Content Generator', purpose: 'Content creation + WhatsApp delivery' },
     { id: AGENT_CRISIS_ID, name: 'Crisis Response Strategist', purpose: 'Rapid threat analysis & response drafting' },
     { id: AGENT_STRATEGY_ID, name: 'Campaign Strategy Advisor', purpose: 'Performance analytics & strategic guidance' },
   ]
