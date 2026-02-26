@@ -36,6 +36,19 @@
       "temperature": 0.6,
       "top_p": 0.9,
       "response_schema_file": "response_schemas/campaign_strategy_advisor_response.json"
+    },
+    {
+      "agent_id": "69a04b6e5ce275397f9b8a6c",
+      "name": "LAMUSTRAT-27 WhatsApp Commander",
+      "node_id": "agent_whatsapp",
+      "type": "text",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.6,
+      "top_p": 0.9,
+      "tools": ["WHATSAPP_SEND_MESSAGE"],
+      "whatsapp_number": "+254792617783",
+      "response_schema_file": "response_schemas/lamustrat_27_whatsapp_commander_response.json"
     }
   ],
   "workflow": {
@@ -43,12 +56,15 @@
       {"id": "input_content", "type": "Input", "label": "Content Request", "nodeCategory": "input"},
       {"id": "input_crisis", "type": "Input", "label": "Crisis/Attack Input", "nodeCategory": "input"},
       {"id": "input_strategy", "type": "Input", "label": "Analytics Data Input", "nodeCategory": "input"},
-      {"id": "agent_content", "type": "Agent", "label": "Campaign Content Generator", "nodeCategory": "agent"},
-      {"id": "agent_crisis", "type": "Agent", "label": "Crisis Response Strategist", "nodeCategory": "agent"},
-      {"id": "agent_strategy", "type": "Agent", "label": "Campaign Strategy Advisor", "nodeCategory": "agent"},
+      {"id": "input_whatsapp", "type": "Input", "label": "WhatsApp Message Input", "nodeCategory": "input"},
+      {"id": "agent_content", "type": "Agent", "label": "LAMUSTRAT-27 Content Generator", "nodeCategory": "agent"},
+      {"id": "agent_crisis", "type": "Agent", "label": "LAMUSTRAT-27 Crisis Strategist", "nodeCategory": "agent"},
+      {"id": "agent_strategy", "type": "Agent", "label": "LAMUSTRAT-27 Strategy Advisor", "nodeCategory": "agent"},
+      {"id": "agent_whatsapp", "type": "Agent", "label": "LAMUSTRAT-27 WhatsApp Commander", "nodeCategory": "agent"},
       {"id": "output_content", "type": "Output", "label": "Generated Campaign Content", "nodeCategory": "end"},
       {"id": "output_crisis", "type": "Output", "label": "Crisis Response Plan", "nodeCategory": "end"},
-      {"id": "output_strategy", "type": "Output", "label": "Strategic Recommendations", "nodeCategory": "end"}
+      {"id": "output_strategy", "type": "Output", "label": "Strategic Recommendations", "nodeCategory": "end"},
+      {"id": "output_whatsapp", "type": "Output", "label": "WhatsApp Delivery Status", "nodeCategory": "end"}
     ],
     "edges": [
       {"source": "input_content", "target": "agent_content"},
@@ -56,7 +72,9 @@
       {"source": "input_crisis", "target": "agent_crisis"},
       {"source": "agent_crisis", "target": "output_crisis"},
       {"source": "input_strategy", "target": "agent_strategy"},
-      {"source": "agent_strategy", "target": "output_strategy"}
+      {"source": "agent_strategy", "target": "output_strategy"},
+      {"source": "input_whatsapp", "target": "agent_whatsapp"},
+      {"source": "agent_whatsapp", "target": "output_whatsapp"}
     ]
   }
 }

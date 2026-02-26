@@ -25,6 +25,7 @@ const AGENT_CONTENT_ID = '69a03d91cda89b242450414f'
 const AGENT_CRISIS_ID = '69a03d92cda89b2424504151'
 const AGENT_STRATEGY_ID = '69a03d927549c200e00d2ee6'
 const DEFAULT_WHATSAPP_NUMBER = '+254792617783'
+const AGENT_WHATSAPP_ID = '69a04b6e5ce275397f9b8a6c'
 
 const PILLARS = [
   { value: 'economic', label: 'A) Economic Empowerment & Blue Economy' },
@@ -42,7 +43,7 @@ const OBJECTIVES = [
   { value: 'rebuttal', label: 'Rebuttal' },
 ]
 
-type NavScreen = 'dashboard' | 'content' | 'crisis' | 'strategy'
+type NavScreen = 'dashboard' | 'content' | 'crisis' | 'strategy' | 'whatsapp'
 
 // --- INTERFACES ---
 
@@ -82,6 +83,17 @@ interface StrategyResponse {
   timing_recommendations?: string
 }
 
+interface WhatsAppResponse {
+  action?: string
+  recipient?: string
+  message_content?: string
+  delivery_status?: string
+  language?: string
+  strategic_note?: string
+  interpretation?: string
+  recommended_action?: string
+}
+
 // --- SAMPLE DATA ---
 
 const SAMPLE_CONTENT: ContentResponse = {
@@ -117,6 +129,17 @@ const SAMPLE_STRATEGY: StrategyResponse = {
   priority_actions: '- [ ] Produce 5 Swahili video testimonials this week\n- [ ] Brief volunteer network on misinformation response protocol\n- [ ] Schedule Blue Economy content series for next 2 weeks\n- [ ] Design 3 data-driven infographics on development track record\n- [ ] Set up Facebook ad monitoring dashboard for opposition spend tracking',
   content_mix_suggestion: '**Recommended Weekly Content Mix:**\n- 40% Blue Economy & Economic Empowerment\n- 25% Education & Youth stories\n- 15% Healthcare & Social Welfare\n- 10% Community testimonials (cross-pillar)\n- 10% Governance accountability updates\n\n**Format Distribution:**\n- 35% Short video / voice notes\n- 25% Infographics with data\n- 20% Photo + text posts\n- 15% Community-sourced content\n- 5% Long-form analysis',
   timing_recommendations: '**WhatsApp Optimal Windows:**\n- Monday-Friday: 6:00-8:00 AM EAT (highest open rate)\n- Saturday: 9:00-11:00 AM EAT (weekend engagement peak)\n- Avoid posting after 9 PM -- low visibility\n\n**Facebook Optimal Windows:**\n- Weekdays: 12:00-2:00 PM EAT (lunch break browsing)\n- Evenings: 7:00-9:00 PM EAT (evening scroll)\n- Sunday: 10:00 AM-12:00 PM (community engagement peak)',
+}
+
+const SAMPLE_WHATSAPP: WhatsAppResponse = {
+  action: 'Send Message',
+  recipient: '+254792617783',
+  message_content: 'Habari ndugu zangu wa Lamu! Hon. Wakili Thomas Maguathi anawakumbusha kuhusu mkutano wa hadhara kesho saa 4 asubuhi huko Mokowe. Tukutane tujadili mustakabali wa Blue Economy na jinsi tutakavyounda ajira 5,000 kwa wavuvi wetu. Karibuni sana! #LamuRising #Maguathi2027',
+  delivery_status: 'Delivered',
+  language: 'Swahili with Kiamu elements',
+  strategic_note: 'Oh, look at that -- a community rally reminder that actually sounds like it was written by someone who has set foot in Lamu. The Kiamu-inflected Swahili hits the authenticity button perfectly. Sending at this hour ensures maximum WhatsApp visibility before the evening scroll. The Blue Economy hook is doing heavy lifting as usual, because apparently "5,000 jobs" is the campaign equivalent of a golden retriever -- everybody loves it and nobody can resist sharing it.',
+  interpretation: 'Rally mobilization message targeting the Mokowe community with Blue Economy economic messaging.',
+  recommended_action: 'Follow up with a voice note version in Kiamu dialect 2 hours before the event for maximum grassroots impact.',
 }
 
 // --- HELPERS ---
@@ -231,6 +254,7 @@ function Sidebar({
     { screen: 'content', icon: <FiEdit3 className="w-5 h-5" />, label: 'Content Studio', desc: 'Generate Content' },
     { screen: 'crisis', icon: <FiShield className="w-5 h-5" />, label: 'Rapid Response', desc: 'Crisis Management' },
     { screen: 'strategy', icon: <FiBarChart2 className="w-5 h-5" />, label: 'Strategy & Analytics', desc: 'Performance Analysis' },
+    { screen: 'whatsapp', icon: <BsWhatsapp className="w-5 h-5" />, label: 'WhatsApp HQ', desc: 'Message Commander' },
   ]
 
   return (
@@ -346,6 +370,13 @@ function DashboardScreen({
       desc: 'Deep-dive into campaign performance metrics. Get AI-powered insights on content effectiveness, platform optimization, and strategic pivots.',
       color: 'from-accent/20 to-accent/5',
     },
+    {
+      screen: 'whatsapp',
+      icon: <BsWhatsapp className="w-6 h-6" />,
+      title: 'WhatsApp HQ',
+      desc: 'Send and receive campaign instructions via WhatsApp. Compose messages in English, Swahili, or Kiamu dialect with strategic AI guidance.',
+      color: 'from-green-600/15 to-green-500/5',
+    },
   ]
 
   return (
@@ -367,7 +398,7 @@ function DashboardScreen({
       </div>
 
       {/* Navigation Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {cards.map((card) => (
           <Card
             key={card.screen}
@@ -1323,6 +1354,347 @@ function StrategyScreen({
   )
 }
 
+// --- WHATSAPP SCREEN ---
+
+function WhatsAppScreen({
+  sampleOn,
+  activeAgentId,
+  setActiveAgentId,
+}: {
+  sampleOn: boolean
+  activeAgentId: string | null
+  setActiveAgentId: (id: string | null) => void
+}) {
+  const [mode, setMode] = useState<'send' | 'compose' | 'interpret'>('send')
+  const [phoneNumber, setPhoneNumber] = useState(DEFAULT_WHATSAPP_NUMBER)
+  const [messageText, setMessageText] = useState('')
+  const [instructionText, setInstructionText] = useState('')
+  const [language, setLanguage] = useState('auto')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [result, setResult] = useState<WhatsAppResponse | null>(null)
+
+  const handleExecute = useCallback(async () => {
+    if (mode === 'send' && !messageText.trim()) {
+      setError('Please enter a message to send.')
+      return
+    }
+    if (mode === 'compose' && !instructionText.trim()) {
+      setError('Please describe the message you want composed.')
+      return
+    }
+    if (mode === 'interpret' && !instructionText.trim()) {
+      setError('Please paste the WhatsApp instruction to interpret.')
+      return
+    }
+    if ((mode === 'send' || mode === 'compose') && !phoneNumber.trim()) {
+      setError('Please enter a recipient phone number.')
+      return
+    }
+    setLoading(true)
+    setError('')
+    setResult(null)
+    setActiveAgentId(AGENT_WHATSAPP_ID)
+
+    let message = ''
+    if (mode === 'send') {
+      message = `Send the following message via WhatsApp to ${phoneNumber}:\n\n${messageText}\n\nLanguage preference: ${language === 'auto' ? 'Match recipient language' : language}`
+    } else if (mode === 'compose') {
+      message = `Compose and send a campaign message via WhatsApp to ${phoneNumber} based on these instructions:\n\n${instructionText}\n\nLanguage preference: ${language === 'auto' ? 'Choose the most effective language for the audience' : language}`
+    } else {
+      message = `Interpret the following WhatsApp instruction/message and recommend the appropriate campaign action:\n\n${instructionText}`
+    }
+
+    try {
+      const res = await callAIAgent(message, AGENT_WHATSAPP_ID)
+      if (res.success && res.response?.result) {
+        const parsed = parseAgentResult(res.response.result)
+        setResult(parsed as WhatsAppResponse)
+      } else {
+        setError(res.error ?? res.response?.message ?? 'Failed to process. Please try again.')
+      }
+    } catch {
+      setError('Network error. Please try again.')
+    } finally {
+      setLoading(false)
+      setActiveAgentId(null)
+    }
+  }, [mode, phoneNumber, messageText, instructionText, language, setActiveAgentId])
+
+  const currentResult = sampleOn && !result ? SAMPLE_WHATSAPP : result
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold font-serif tracking-wide flex items-center gap-3">
+          <BsWhatsapp className="w-6 h-6 text-green-600" />
+          WhatsApp HQ
+        </h1>
+        <p className="text-muted-foreground font-sans text-sm mt-1">
+          Campaign messaging command center -- send, compose, and interpret WhatsApp communications with strategic AI guidance.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        {/* Form */}
+        <Card className="lg:col-span-2 shadow-lg border-border/40">
+          <CardHeader>
+            <CardTitle className="text-base font-serif">Message Command</CardTitle>
+            <CardDescription className="font-sans text-xs">Choose a mode and configure your message</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            <div className="space-y-2">
+              <Label className="font-sans text-sm font-medium">Mode</Label>
+              <RadioGroup value={mode} onValueChange={(v) => setMode(v as 'send' | 'compose' | 'interpret')} className="flex flex-col gap-2">
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem value="send" id="mode-send" />
+                  <Label htmlFor="mode-send" className="font-sans text-sm cursor-pointer flex items-center gap-1.5">
+                    <FiSend className="w-3.5 h-3.5 text-green-600" /> Send Message
+                  </Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem value="compose" id="mode-compose" />
+                  <Label htmlFor="mode-compose" className="font-sans text-sm cursor-pointer flex items-center gap-1.5">
+                    <FiEdit3 className="w-3.5 h-3.5 text-primary" /> Compose & Send
+                  </Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem value="interpret" id="mode-interpret" />
+                  <Label htmlFor="mode-interpret" className="font-sans text-sm cursor-pointer flex items-center gap-1.5">
+                    <BsChatLeftText className="w-3.5 h-3.5 text-accent" /> Interpret Instructions
+                  </Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            {(mode === 'send' || mode === 'compose') && (
+              <div className="space-y-2">
+                <Label className="font-sans text-sm font-medium">Recipient Number *</Label>
+                <Input
+                  placeholder="+254..."
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  className="font-sans text-sm"
+                />
+              </div>
+            )}
+
+            {mode === 'send' && (
+              <div className="space-y-2">
+                <Label className="font-sans text-sm font-medium">Message *</Label>
+                <Textarea
+                  placeholder="Type the message to send via WhatsApp..."
+                  value={messageText}
+                  onChange={(e) => setMessageText(e.target.value)}
+                  rows={6}
+                  className="font-sans text-sm resize-none"
+                />
+              </div>
+            )}
+
+            {(mode === 'compose' || mode === 'interpret') && (
+              <div className="space-y-2">
+                <Label className="font-sans text-sm font-medium">
+                  {mode === 'compose' ? 'Composition Instructions *' : 'Instruction to Interpret *'}
+                </Label>
+                <Textarea
+                  placeholder={
+                    mode === 'compose'
+                      ? 'Describe what message you want composed... e.g., "Send a rally reminder for tomorrow at Mokowe in Swahili"'
+                      : 'Paste the WhatsApp message or instruction to interpret...'
+                  }
+                  value={instructionText}
+                  onChange={(e) => setInstructionText(e.target.value)}
+                  rows={6}
+                  className="font-sans text-sm resize-none"
+                />
+              </div>
+            )}
+
+            {mode !== 'interpret' && (
+              <div className="space-y-2">
+                <Label className="font-sans text-sm font-medium">Language</Label>
+                <Select value={language} onValueChange={setLanguage}>
+                  <SelectTrigger className="font-sans text-sm">
+                    <SelectValue placeholder="Select language..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="auto" className="font-sans text-sm">Auto-detect</SelectItem>
+                    <SelectItem value="english" className="font-sans text-sm">English</SelectItem>
+                    <SelectItem value="swahili" className="font-sans text-sm">Swahili</SelectItem>
+                    <SelectItem value="kiamu" className="font-sans text-sm">Kiamu (Lamu Dialect)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+          </CardContent>
+          <CardFooter>
+            <Button
+              onClick={handleExecute}
+              disabled={loading}
+              className="w-full font-sans bg-green-600 hover:bg-green-700 text-white"
+            >
+              {loading ? (
+                <>
+                  <FiLoader className="w-4 h-4 mr-2 animate-spin" />
+                  {mode === 'send' ? 'Sending...' : mode === 'compose' ? 'Composing...' : 'Interpreting...'}
+                </>
+              ) : (
+                <>
+                  <BsWhatsapp className="w-4 h-4 mr-2" />
+                  {mode === 'send' ? 'Send Message' : mode === 'compose' ? 'Compose & Send' : 'Interpret'}
+                </>
+              )}
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {/* Results */}
+        <div className="lg:col-span-3 space-y-4">
+          {error && (
+            <Card className="border-destructive/50 bg-destructive/5 shadow-md">
+              <CardContent className="p-4 flex items-start gap-3">
+                <FiAlertTriangle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-destructive font-sans">{error}</p>
+              </CardContent>
+            </Card>
+          )}
+
+          {loading && (
+            <Card className="shadow-lg border-border/40">
+              <CardContent className="p-12 flex flex-col items-center justify-center gap-3">
+                <FiLoader className="w-8 h-8 animate-spin text-green-600" />
+                <p className="text-sm text-muted-foreground font-sans">
+                  {mode === 'send' ? 'Sending message...' : mode === 'compose' ? 'Composing and sending...' : 'Interpreting instructions...'}
+                </p>
+                <p className="text-xs text-muted-foreground/60 font-sans">Agent: LAMUSTRAT-27 WhatsApp Commander</p>
+              </CardContent>
+            </Card>
+          )}
+
+          {!loading && currentResult && (
+            <ScrollArea className="h-[calc(100vh-14rem)]">
+              <div className="space-y-4 pr-3">
+                {/* Status Card */}
+                <Card className="shadow-lg border-green-600/20">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <CardTitle className="text-base font-serif flex items-center gap-2">
+                        <BsWhatsapp className="w-4 h-4 text-green-600" />
+                        {currentResult.action || 'WhatsApp Action'}
+                      </CardTitle>
+                      {currentResult.delivery_status && (
+                        <Badge
+                          className={cn(
+                            'font-sans text-xs font-semibold',
+                            (currentResult.delivery_status ?? '').toLowerCase().includes('deliver')
+                              ? 'bg-green-500 text-white'
+                              : (currentResult.delivery_status ?? '').toLowerCase().includes('fail')
+                              ? 'bg-red-500 text-white'
+                              : 'bg-yellow-500 text-yellow-900'
+                          )}
+                        >
+                          {currentResult.delivery_status}
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {currentResult.recipient && (
+                        <Badge variant="outline" className="font-sans text-xs">
+                          To: {currentResult.recipient}
+                        </Badge>
+                      )}
+                      {currentResult.language && (
+                        <Badge variant="secondary" className="font-sans text-xs">
+                          {currentResult.language}
+                        </Badge>
+                      )}
+                    </div>
+                  </CardHeader>
+                </Card>
+
+                {/* Message Content */}
+                {currentResult.message_content && (
+                  <Card className="shadow-md border-border/40">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm font-sans flex items-center gap-2">
+                        <BsChatLeftText className="w-4 h-4 text-green-600" />
+                        Message Content
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="rounded-lg bg-green-50 border border-green-200 p-4">
+                        <p className="font-sans text-sm leading-relaxed whitespace-pre-wrap">{currentResult.message_content}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Interpretation */}
+                {currentResult.interpretation && (
+                  <Card className="shadow-md border-border/40">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm font-sans flex items-center gap-2">
+                        <BsLightbulb className="w-4 h-4 text-accent" />
+                        Interpretation
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="font-sans">{renderMarkdown(currentResult.interpretation)}</div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Recommended Action */}
+                {currentResult.recommended_action && (
+                  <Card className="shadow-md border-primary/20 bg-primary/5">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm font-sans flex items-center gap-2">
+                        <FiTarget className="w-4 h-4 text-primary" />
+                        Recommended Action
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="font-sans">{renderMarkdown(currentResult.recommended_action)}</div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Strategic Note */}
+                {currentResult.strategic_note && (
+                  <Accordion type="single" collapsible>
+                    <AccordionItem value="note" className="border-border/30">
+                      <AccordionTrigger className="text-sm font-sans font-medium py-2">
+                        Strategic Note
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="font-sans">{renderMarkdown(currentResult.strategic_note)}</div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                )}
+              </div>
+            </ScrollArea>
+          )}
+
+          {!loading && !currentResult && !error && (
+            <Card className="shadow-lg border-border/30 border-dashed">
+              <CardContent className="p-12 flex flex-col items-center justify-center gap-3 text-center">
+                <div className="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center">
+                  <BsWhatsapp className="w-7 h-7 text-green-500/50" />
+                </div>
+                <p className="text-sm text-muted-foreground font-sans">
+                  Choose a mode, configure your message, and let the WhatsApp Commander handle the rest.
+                </p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // --- AGENT STATUS PANEL ---
 
 function AgentStatusPanel({ activeAgentId }: { activeAgentId: string | null }) {
@@ -1330,6 +1702,7 @@ function AgentStatusPanel({ activeAgentId }: { activeAgentId: string | null }) {
     { id: AGENT_CONTENT_ID, name: 'LAMUSTRAT-27 Content Generator', purpose: 'Sarcastic content creation + WhatsApp delivery' },
     { id: AGENT_CRISIS_ID, name: 'LAMUSTRAT-27 Crisis Strategist', purpose: 'Witty threat analysis & response drafting' },
     { id: AGENT_STRATEGY_ID, name: 'LAMUSTRAT-27 Strategy Advisor', purpose: 'Ironic analytics & strategic guidance' },
+    { id: AGENT_WHATSAPP_ID, name: 'LAMUSTRAT-27 WhatsApp Commander', purpose: 'WhatsApp messaging & instruction interpretation' },
   ]
 
   return (
@@ -1340,7 +1713,7 @@ function AgentStatusPanel({ activeAgentId }: { activeAgentId: string | null }) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {agents.map((agent) => (
             <div key={agent.id} className="flex items-center gap-2.5 py-1.5">
               <div
@@ -1418,6 +1791,7 @@ export default function Page() {
                   {activeScreen === 'content' && 'Content Studio'}
                   {activeScreen === 'crisis' && 'Rapid Response'}
                   {activeScreen === 'strategy' && 'Strategy & Analytics'}
+                  {activeScreen === 'whatsapp' && 'WhatsApp HQ'}
                 </h2>
               </div>
               <div className="flex items-center gap-3">
@@ -1450,6 +1824,13 @@ export default function Page() {
             )}
             {activeScreen === 'strategy' && (
               <StrategyScreen
+                sampleOn={sampleOn}
+                activeAgentId={activeAgentId}
+                setActiveAgentId={setActiveAgentId}
+              />
+            )}
+            {activeScreen === 'whatsapp' && (
+              <WhatsAppScreen
                 sampleOn={sampleOn}
                 activeAgentId={activeAgentId}
                 setActiveAgentId={setActiveAgentId}

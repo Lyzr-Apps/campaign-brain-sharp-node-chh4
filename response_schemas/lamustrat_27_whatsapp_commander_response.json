@@ -1,0 +1,28 @@
+{
+  "agent_name": "LAMUSTRAT-27 WhatsApp Commander",
+  "agent_id": "69a04b6e5ce275397f9b8a6c",
+  "description": "Dedicated WhatsApp messaging agent for Hon. Wakili Thomas Maguathi's senatorial campaign. Handles sending campaign messages, receiving and interpreting instructions via WhatsApp, and managing WhatsApp-based campaign communications in English, Swahili, and Kiamu dialect.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "action": "string",
+    "recipient": "string",
+    "message_content": "string",
+    "delivery_status": "string",
+    "language": "string",
+    "strategic_note": "string",
+    "interpretation": "string",
+    "recommended_action": "string"
+  },
+  "example_response": {
+    "action": "sample string",
+    "recipient": "sample string",
+    "message_content": "sample string",
+    "delivery_status": "sample string",
+    "language": "sample string",
+    "strategic_note": "sample string",
+    "interpretation": "sample string",
+    "recommended_action": "sample string"
+  }
+}
